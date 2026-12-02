@@ -93,14 +93,14 @@
 
 ---
 
-# 📊 GitHub Analytics
+<div align="center">
+<h2><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/High%20Voltage.png" width="34" alt=""/> GitHub activity</h2>
 
-<p align="center">
-  <img
-    width="500"
-    src="https://github-readme-stats-fast.vercel.app/api?username=Aryan-Lade&show_icons=true&bg_color=1a1b27&title_color=ffffff&text_color=ffffff&icon_color=ffffff&border_color=30363d&hide_border=true&rank_icon=github"
-  />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Aryan-Lade&hide_border=true&background=00000000&ring=3FB950&fire=3FB950&currStreakLabel=3FB950&currStreakNum=E6EDF3&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&stroke=30363D">
+  <img alt="GitHub streak" src="https://streak-stats.demolab.com/?user=Aryan-Lade&hide_border=true&background=00000000&ring=1A7F37&fire=1A7F37&currStreakLabel=1A7F37&currStreakNum=1F2328&sideNums=1F2328&sideLabels=57606A&dates=57606A&stroke=D0D7DE">
+</picture>
+</div>
 
 ---
 
