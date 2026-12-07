@@ -1,0 +1,60 @@
+
+name: Update GitHub Streak Stats
+
+on:
+  # Update whenever you push changes to main
+  push:
+    branches:
+      - main
+
+  # Daily update at 08:30 AM IST
+  schedule:
+    - cron: "0 3 * * *"
+
+  # Allow manual execution from GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      # Generate Dark Theme
+      - name: Generate Dark Streak Stats
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: >-
+            user=Aryan-Lade&hide_border=true&background=00000000&ring=3FB950&fire=3FB950&currStreakLabel=3FB950&currStreakNum=E6EDF3&sideNums=E6EDF3&sideLabels=8B949E&dates=8B949E&stroke=30363D&timezone=Asia/Kolkata&disable_animations=true
+          path: profile/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Generate Light Theme
+      - name: Generate Light Streak Stats
+        uses: DenverCoder1/github-readme-streak-stats@v1
+        with:
+          options: >-
+            user=Aryan-Lade&hide_border=true&background=00000000&ring=1A7F37&fire=1A7F37&currStreakLabel=1A7F37&currStreakNum=1F2328&sideNums=1F2328&sideLabels=57606A&dates=57606A&stroke=D0D7DE&timezone=Asia/Kolkata&disable_animations=true
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Commit Updated SVG Files
+      - name: Commit Updated Streak Stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add profile/streak-dark.svg profile/streak-light.svg
+
+          if git diff --cached --quiet; then
+            echo "No changes in streak stats."
+            exit 0
+          fi
+
+          git commit -m "Update GitHub streak stats"
+          git push
